@@ -21,8 +21,24 @@ export const auth = {
     token = t; role = r; user = u;
     try { sessionStorage.setItem("fsf_token", t); sessionStorage.setItem("fsf_role", r); sessionStorage.setItem("fsf_user", u); } catch (_) {}
   },
-  clear() { token = null; role = "viewer"; user = "anonymous"; try { sessionStorage.clear(); } catch (_) {} },
+  clear() { token = null; role = "viewer"; user = "anonymous"; open = false; try { sessionStorage.clear(); } catch (_) {} },
+  // Password-free mode: backend AUTH_MODE=open grants one role to everyone; no token is sent.
+  get open() { return open; },
+  setOpen(r) {
+    token = null; role = r; user = "open access"; open = true;
+    try { ["fsf_token", "fsf_role", "fsf_user"].forEach((k) => sessionStorage.removeItem(k)); } catch (_) {}
+  },
 };
+let open = false;
+
+// Ask the backend whether login is needed. Returns true when the desk is password-free.
+export async function detectAuthMode() {
+  try {
+    const c = await api("/api/v1/auth/config", { timeoutMs: 60000 });
+    if (c && c.mode === "open") { auth.setOpen(c.role || "admin"); return true; }
+  } catch (_) { /* older backend or unreachable: keep login behaviour */ }
+  return false;
+}
 
 export class ApiError extends Error {
   constructor(status, code, message, details, requestId) {

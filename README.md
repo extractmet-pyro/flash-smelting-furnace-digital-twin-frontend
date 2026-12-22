@@ -27,3 +27,9 @@ Runtime override of the backend URL without rebuilding: edit `public/config.js` 
 End-to-end check and screenshots (backend + `npm run preview` running): `python tests/e2e/e2e_screens.py --steps 240` → `docs/screenshots/`.
 
 Deployment on Render (static site): **docs/Deployment_Guide.md**.
+
+## Access (password-free by default)
+
+`AUTH_MODE=open` (default) — no login screen; everyone gets `OPEN_ACCESS_ROLE` (default `admin`). Anyone with the URL can operate the simulator, so use it for synthetic-data demos.
+`AUTH_MODE=login` — usernames and passwords from `DEMO_USERS` (`user:password:role,...`).
+Check the mode: `GET /api/v1/auth/config`.

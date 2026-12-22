@@ -1,5 +1,5 @@
 import "./styles.css";
-import { api, apiBase, auth, login, can, ApiError } from "./lib/api.js";
+import { api, apiBase, auth, login, can, ApiError, detectAuthMode } from "./lib/api.js";
 import { store } from "./lib/store.js";
 import { disposeAll } from "./lib/charts.js";
 import { esc, fmt } from "./lib/format.js";
@@ -104,6 +104,7 @@ function updateClock() {
 
 // ------------------------------------------------------------------ auth
 function openLogin(reason = "") {
+  if (auth.open) { toast(`Password-free access: everyone has the ${auth.role} role (backend AUTH_MODE=open).`); return; }
   const m = $("#modal");
   m.innerHTML = `<div class="box"><h2>Log in</h2><p class="muted small">${esc(reason)}</p>
     <div class="form" style="grid-template-columns:1fr">
@@ -127,7 +128,9 @@ function openLogin(reason = "") {
   setTimeout(() => $("#lg-p").focus(), 30);
 }
 ctx.openLogin = openLogin;
-function updateAuth() { $("#btn-login").textContent = auth.token ? `${auth.user} · ${auth.role}` : "Log in"; }
+function updateAuth() {
+  $("#btn-login").textContent = auth.open ? `Open access · ${auth.role}` : auth.token ? `${auth.user} · ${auth.role}` : "Log in";
+}
 
 // ---------------------------------------------------------------- router
 function buildNav() {
@@ -170,6 +173,7 @@ async function boot() {
   try {
     store.health = await api("/api/v1/health", { timeoutMs: 60000 });
     $("#b-conn").textContent = `API ✓ ${store.health.model_version}`; $("#b-conn").className = "badge ok";
+    if (await detectAuthMode()) updateAuth();
   } catch (e) {
     $("#b-conn").textContent = "API unreachable"; $("#b-conn").className = "badge bad";
     toast(`Backend not reachable at ${apiBase()} — check config.js / VITE_API_BASE_URL (Render free services may take ~1 min to wake).`, true);

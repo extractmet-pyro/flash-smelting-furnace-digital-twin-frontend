@@ -21,3 +21,21 @@ describe("api client", () => {
     expect(can("operator")).toBe(true); expect(can("admin")).toBe(false);
   });
 });
+
+describe("password-free mode", () => {
+  it("switches to open access when the backend reports AUTH_MODE=open", async () => {
+    const { detectAuthMode, auth, can } = await import("../../src/lib/api.js");
+    globalThis.fetch = async () => ({ ok: true, status: 200, text: async () => JSON.stringify({ mode: "open", role: "admin" }) });
+    expect(await detectAuthMode()).toBe(true);
+    expect(auth.open).toBe(true);
+    expect(auth.token).toBe(null);
+    expect(can("admin")).toBe(true);
+  });
+  it("keeps login behaviour when the backend requires login", async () => {
+    const { detectAuthMode, auth } = await import("../../src/lib/api.js");
+    auth.clear();
+    globalThis.fetch = async () => ({ ok: true, status: 200, text: async () => JSON.stringify({ mode: "login", role: null }) });
+    expect(await detectAuthMode()).toBe(false);
+    expect(auth.open).toBe(false);
+  });
+});

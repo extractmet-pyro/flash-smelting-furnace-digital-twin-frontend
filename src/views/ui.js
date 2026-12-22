@@ -19,7 +19,7 @@ export function sessionGate(el, ctx, text = "This view shows the live dynamic si
     synthetic instruments with delayed lab assays, the state estimator, advisory MPC and alarms.</p>
     <div class="row"><label class="muted small">Scenario <select id="sg-scn"></select></label>
     <button class="btn primary" id="sg-go">Start simulation session</button></div>
-    <p class="muted small">Requires the operator role. ${ctx.auth.token ? "" : "You will be asked to log in."}</p></div>`;
+    <p class="muted small">${ctx.auth.open ? "Password-free access." : `Requires the operator role. ${ctx.auth.token ? "" : "You will be asked to log in."}`}</p></div>`;
   ctx.api("/api/v1/scenarios/library").then((lib) => {
     const s = el.querySelector("#sg-scn");
     if (s) s.innerHTML = Object.entries(lib).map(([k, v]) => `<option value="${k}">${esc(v.title)}</option>`).join("");
