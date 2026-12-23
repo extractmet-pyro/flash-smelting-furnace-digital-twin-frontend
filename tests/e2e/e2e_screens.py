@@ -18,7 +18,7 @@ import urllib.request
 from playwright.sync_api import sync_playwright
 
 VIEWS = ["overview", "flowsheet", "furnace3d", "schematic", "dynamic", "alarms", "steady", "materials", "shaft", "settler",
-         "heat", "thermo", "estimation", "ml", "mpc", "scenarios", "admin"]
+         "heat", "thermo", "estimation", "ml", "mpc", "scenarios", "calibration", "admin"]
 
 
 def api(base, path, body=None, token=None):

@@ -1,6 +1,6 @@
 {
   "name": "flash-smelting-furnace-digital-twin-frontend",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Operator desk (HTML/CSS/JS + Three.js + ECharts) for the copper flash smelting furnace digital twin - advisory only, synthetic demo data",

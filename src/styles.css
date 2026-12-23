@@ -97,3 +97,9 @@ svg text { font-family: inherit; }
 .bar-bg { background: #0f151b; border-radius: 3px; height: 8px; overflow: hidden; } .bar-fg { height: 100%; background: var(--accent); }
 code { font-family: var(--mono); background: #0f151b; padding: 1px 4px; border-radius: 3px; }
 .eq { font-family: var(--mono); background: #0f151b; padding: 6px 8px; border-radius: 4px; display: block; margin: 4px 0; white-space: pre-wrap; color: #d6e2ee; }
+table.dense td, table.dense th { font-size: 12px; padding: 4px 6px; vertical-align: top; }
+table.lit td:first-child, table.lit th:first-child { text-align: left; width: 34%; }
+table.lit td:nth-child(5) { text-align: left; max-width: 280px; }
+table.lit .wrap { white-space: normal; display: block; }
+.card ol a, .card p a { color: var(--accent); word-break: break-all; }
+table.lit { width: 100%; } table.lit td:first-child, table.lit td:nth-child(5) { white-space: normal; }

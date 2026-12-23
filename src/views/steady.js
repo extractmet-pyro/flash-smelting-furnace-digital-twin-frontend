@@ -29,9 +29,9 @@ export default {
       <div class="grid g2" style="margin-top:12px">
         <div class="card"><h2>Inverse: setpoints for targets</h2><div class="form">
           <label>Matte grade (wt% Cu)<input id="iv-g" type="number" value="62" step="0.5"></label>
-          <label>Matte temperature (°C)<input id="iv-t" type="number" value="1235" step="5"></label>
-          <label>Slag Fe/SiO₂ (elemental)<input id="iv-f" type="number" value="1.20" step="0.01"></label>
-          <label>Enrichment preference (%)<input id="iv-e" type="number" value="55" step="1"></label></div>
+          <label>Matte temperature (°C)<input id="iv-t" type="number" value="1255" step="5"></label>
+          <label>Slag Fe/SiO₂ (elemental)<input id="iv-f" type="number" value="1.40" step="0.01"></label>
+          <label>Enrichment preference (%)<input id="iv-e" type="number" value="53.5" step="0.5"></label></div>
           <div class="row" style="margin-top:8px"><button class="btn" id="iv-go">Solve inverse (multi-start)</button><span id="iv-msg" class="small muted"></span></div>
           <div id="iv-out"></div></div>
         <div class="card"><h2>Sensitivity sweep</h2><div class="form"><label>Variable<select id="sw-v">

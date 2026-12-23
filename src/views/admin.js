@@ -24,6 +24,7 @@ export default {
           <span class="eq">Species balance per zone:  n_out = n_in + N·ξ ,  element check  A·(n_out − n_in) = 0  (A·N = 0 verified for every reaction)</span>
           <span class="eq">Energy (furnace boundary, formation-enthalpy basis):  Σ ṅ_i h_i(T_in) − Σ ṅ_j h_j(T_out) − Q_loss = 0 ,  h_i(T) = ΔH°f,i + ∫Cp dT + Σ ΔH_transitions</span>
           <span class="eq">Particle oxidation:  r = A_p C_O2 / (1/k_m + 1/k_s) ,  k_m = Sh·D_O2/d (Sh = 2) ,  k_s = k₀ exp(−Eₐ/RT_p)</span>
+          <span class="eq">Labile-S release (Chaubal &amp; Sohn 1986):  dX/dt = (A/d²) exp(−208 kJ·mol⁻¹/RT_p)(1 − X) ;  k₀ fitted to ignition ≈ 960 K (Semenov criterion)</span>
           <span class="eq">Oxidic Cu loss:  a_Cu2O = a_Cu2S a_FeO / (K₉ a_FeS) ,  x_CuO0.5 = √a_Cu2O / γ_CuO0.5 ;  magnetite:  a_Fe3O4,eq = (a_FeO¹⁰ p_SO2 / (K₁₀ a_FeS))^(1/3)</span>
           <span class="eq">Settler CSTR:  n_Fe3O4,out = (n_in + k_mag τ n_eq)/(1 + k_mag τ) ;  droplet recovered if v(d)·τ_eff ≥ h_slag (Stokes + Schiller–Naumann)</span>
           <span class="eq">Lining:  q = (T_in − T_s)/(1/h_in + Σ t_i/k_i) = h_out (T_s − T_amb) + εσ(T_s⁴ − T_amb⁴) ;  freeze lining: q = h_in (T_slag − T_liq)</span>

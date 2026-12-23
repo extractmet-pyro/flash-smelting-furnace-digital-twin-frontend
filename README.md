@@ -28,6 +28,10 @@ End-to-end check and screenshots (backend + `npm run preview` running): `python 
 
 Deployment on Render (static site): **docs/Deployment_Guide.md**.
 
+## Literature calibration (release 1.1)
+
+Constants and the base case are checked against published plant, laboratory and model data: `docs/Literature_Calibration.md`, the *Literature calibration* view, and `GET /api/v1/calibration/literature`. Three parameters (magnetite rate, matte–slag heat transfer, residence times) have no public data and must be fitted on site. See `CHANGELOG.md`.
+
 ## Access (password-free by default)
 
 `AUTH_MODE=open` (default) — no login screen; everyone gets `OPEN_ACCESS_ROLE` (default `admin`). Anyone with the URL can operate the simulator, so use it for synthetic-data demos.

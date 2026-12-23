@@ -196,7 +196,7 @@ export default {
         const f = el.querySelector("#g-scale").value === "1" ? feed / 100 : 1;
         msg.textContent = "Solving…";
         const r = await ctx.api("/api/v1/steady-state/solve", { method: "POST", body: { preset: pk, geometry: g, dry_concentrate_tph: feed,
-          oxygen_stream_Nm3h: 14200 * f, air_stream_Nm3h: 17500 * f, flux_tph: 12.5 * f, recycle_dry_tph: 6 * f, distribution_air_Nm3h: 1500 * f } });
+          oxygen_stream_Nm3h: 14100 * f, air_stream_Nm3h: 18000 * f, flux_tph: 10.5 * f, recycle_dry_tph: 6 * f, distribution_air_Nm3h: 1500 * f, leakage_air_Nm3h: 4500 * f, settler_burner_fuel_kgph: 60 * f } });
         store.lastGeomResult = r; geom = r.geometry; build(); store.emit("geometry", r);
         const k = r.kpis;
         msg.innerHTML = `<span class="${r.balances.status === "accepted" ? "ok-t" : "alarm-t"}">balances ${r.balances.status}</span> · ${r.warnings.map(esc).join(" · ")}`;
